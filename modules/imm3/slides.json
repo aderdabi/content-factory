@@ -1,0 +1,56 @@
+{
+  "course": {
+    "title": "Impact Measurement",
+    "subtitle": "From Material Topics to Measured Impact",
+    "moduleCount": 8
+  },
+  "module": 3,
+  "moduleTitle": "MATERIALITY: DECIDING WHAT TO MEASURE",
+  "slides": [
+    {
+      "n": 1,
+      "title": "Module 3: Deciding What to Measure",
+      "text": "Course: Impact Measurement. Module 3 of 8. The highest-leverage two weeks in your year."
+    },
+    {
+      "n": 2,
+      "title": "A Judgement You Can Defend",
+      "text": "Not a ranking of what you care about. A significance test, with evidence."
+    },
+    {
+      "n": 3,
+      "title": "Two Directions",
+      "text": "Impact materiality: our effects on the world. Financial materiality: the world's effects on us."
+    },
+    {
+      "n": 4,
+      "title": "Either, Not Both",
+      "text": "A topic is material if it passes either test. Impact materiality is the early warning."
+    },
+    {
+      "n": 5,
+      "title": "Impacts Are Not Risks",
+      "text": "Groundwater depletion is an impact. Losing access to water is a risk."
+    },
+    {
+      "n": 6,
+      "title": "Two Stakeholder Groups",
+      "text": "Affected stakeholders inform impact. Information users inform finance. Do not conflate them."
+    },
+    {
+      "n": 7,
+      "title": "Six Sources, Six Blind Spots",
+      "text": "Sector guidance, hotspotting, interviews, stakeholders, peers, existing registers."
+    },
+    {
+      "n": 8,
+      "title": "Do Not Average Severity",
+      "text": "Scale, scope, irremediability. Grave and irreversible is severe whatever the scope."
+    },
+    {
+      "n": 9,
+      "title": "Set the Threshold First",
+      "text": "Twenty-three material topics is not a filter. Record the near-misses."
+    }
+  ]
+}

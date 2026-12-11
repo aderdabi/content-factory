@@ -149,3 +149,22 @@ The SVG pass reads the gpt hero from the `.gpt-src/` backup, so
 `MODULE=c2mN node modules/c2mN/slides-svg.js output/<DATE>-c2mN-slides` re-renders a
 whole deck with no paid calls. Only the video needs re-stitching afterwards.
 
+## 6. Impact Measurement (`imm1`–`imm8`), The Impact Advantage brand
+
+Third course, built for the Impact Assessment Platform. Same spec format as §5,
+rendered in the platform brand instead of the spec's own palette.
+
+```bash
+node scripts/extract-course-spec.js Course3/Impact-Measurement.md imm modules \
+  --ref=raw/brand-refs/iap-style-ref.png \
+  --kit=scripts/svg-slides/iap-kit.js \
+  --style-a=Course3/style-a.txt
+./scripts/build-module.sh modules/imm1            # one paid hero + 60 s of VO per minute of video
+```
+
+- `iap-kit.js`: brand palette, Montserrat and Inter from `scripts/svg-slides/fonts/`
+  (SIL OFL), exact text measurement with opentype.js, 12px radius cap, overflow guard.
+- `Course3/style-a.txt` replaces the spec's STYLE PREFIX A (slate and teal) with the
+  brand palette. `iap-style-ref.png` is the matching text-free swatch card, rebuilt by
+  `node scripts/svg-slides/make-style-ref.js raw/brand-refs/iap-style-ref.png`.
+- Budget is counted in euros from 2026-12 (`limit_eur`, `spent_eur`).

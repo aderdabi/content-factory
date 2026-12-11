@@ -1,9 +1,8 @@
 {
-  "month": "2026-08",
-  "limit_usd": 30,
-  "spent_usd": 15.899000000000003,
+  "month": "2026-12",
+  "limit_eur": 30,
+  "spent_eur": 0.16,
   "by_tool": {
-    "gpt-image": 0.8500000000000001,
-    "elevenlabs": 15.049000000000001
+    "gpt-image": 0.16
   }
 }

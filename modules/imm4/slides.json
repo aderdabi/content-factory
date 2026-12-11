@@ -1,0 +1,56 @@
+{
+  "course": {
+    "title": "Impact Measurement",
+    "subtitle": "From Material Topics to Measured Impact",
+    "moduleCount": 8
+  },
+  "module": 4,
+  "moduleTitle": "IMPACT LOGIC: THEORY OF CHANGE AND THE FIVE DIMENSIONS",
+  "slides": [
+    {
+      "n": 1,
+      "title": "Module 4: Impact Logic",
+      "text": "Course: Impact Measurement. Module 4 of 8. Six legitimate water metrics, six different questions."
+    },
+    {
+      "n": 2,
+      "title": "A Roadmap, Not a Report",
+      "text": "What change are you causing, and by what mechanism?"
+    },
+    {
+      "n": 3,
+      "title": "The Arrows Are the Theory",
+      "text": "Five boxes without four interrogated arrows is a list, not a theory."
+    },
+    {
+      "n": 4,
+      "title": "The Assumption List Is the Prize",
+      "text": "Writing it out found the contract clause that will defeat the programme."
+    },
+    {
+      "n": 5,
+      "title": "Report the Absolute",
+      "text": "Intensity indicators fall when your product mix gets heavier. Nothing changed."
+    },
+    {
+      "n": 6,
+      "title": "Five Questions for Any Claim",
+      "text": "What · Who · How much · Contribution · Risk."
+    },
+    {
+      "n": 7,
+      "title": "Scale Is Not Depth",
+      "text": "2% for a million people. 60% for two thousand. Both real. Not the same."
+    },
+    {
+      "n": 8,
+      "title": "Two Futures, Not One Past",
+      "text": "The impact is ten floods against five. Not five against today's three."
+    },
+    {
+      "n": 9,
+      "title": "Five Properties of a Real Target",
+      "text": "Metric. Baseline and year. Target and year. Boundary. Basis."
+    }
+  ]
+}

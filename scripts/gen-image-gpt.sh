@@ -47,8 +47,8 @@ MODEL="${OPENAI_IMAGE_MODEL:-gpt-image-2}"
 
 # --- Budget guard (Factory §4) -----------------------------------------------
 TOOL="gpt-image"
-# gpt-image-2 list price estimate per image (override with OPENAI_IMAGE_COST).
-ESTIMATE="${OPENAI_IMAGE_COST:-0.17}"
+# gpt-image-2 list price estimate per image in EUR (override with OPENAI_IMAGE_COST).
+ESTIMATE="${OPENAI_IMAGE_COST:-0.16}"
 "$SCRIPT_DIR/budget-check.sh" "$TOOL" "$ESTIMATE" || exit 1
 
 # --- Prepare output path -----------------------------------------------------
@@ -66,7 +66,7 @@ HTTP_CODE="$(curl -sS -w '%{http_code}' -o "$RESP_FILE" \
   -H "Authorization: Bearer ${OPENAI_API_KEY}" \
   -F "model=${MODEL}" \
   -F "image[]=@${REF_IMAGE}" \
-  -F "prompt=${PROMPT}")"
+  --form-string "prompt=${PROMPT}")"
 
 if [[ "$HTTP_CODE" != "200" ]]; then
   echo "Error: OpenAI API returned HTTP $HTTP_CODE" >&2
@@ -92,9 +92,9 @@ TRACKER="$REPO_ROOT/runs/cost-tracker.json"
 if [[ -f "$TRACKER" ]]; then
   TMP="$(mktemp)"
   jq --arg t "$TOOL" --argjson cost "$ESTIMATE" \
-     '.spent_usd = ((.spent_usd // 0) + $cost) | .by_tool[$t] = ((.by_tool[$t] // 0) + $cost)' \
+     '.spent_eur = ((.spent_eur // 0) + $cost) | .by_tool[$t] = ((.by_tool[$t] // 0) + $cost)' \
      "$TRACKER" > "$TMP" && mv "$TMP" "$TRACKER"
 fi
 
 echo "Image saved: $OUT_PATH"
-echo "Booked ~\$${ESTIMATE} to ${TOOL}."
+echo "Booked ~€${ESTIMATE} to ${TOOL}."

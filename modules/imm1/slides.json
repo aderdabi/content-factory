@@ -1,0 +1,56 @@
+{
+  "course": {
+    "title": "Impact Measurement",
+    "subtitle": "From Material Topics to Measured Impact",
+    "moduleCount": 8
+  },
+  "module": 1,
+  "moduleTitle": "WHAT IS IMPACT?",
+  "slides": [
+    {
+      "n": 1,
+      "title": "Module 1: What Is Impact?",
+      "text": "Course: Impact Measurement. Module 1 of 8. Craft, not motivation."
+    },
+    {
+      "n": 2,
+      "title": "A Change You Caused",
+      "text": "Not an activity you undertook. Not a state of the world you operate in."
+    },
+    {
+      "n": 3,
+      "title": "Five Words, Not One",
+      "text": "Inputs · Activities · Outputs · Outcomes · Impact."
+    },
+    {
+      "n": 4,
+      "title": "Outputs Are Not Impact",
+      "text": "\"We trained 40 growers\" tells your reader what you did, not what changed."
+    },
+    {
+      "n": 5,
+      "title": "Four Distinctions",
+      "text": "Positive and negative. Intended and unintended. Direct and indirect. Actual and potential."
+    },
+    {
+      "n": 6,
+      "title": "ESG Is Not Impact",
+      "text": "ESG: how the world affects our value. Impact: how we affect the world."
+    },
+    {
+      "n": 7,
+      "title": "Four Reasons, Four Sponsors",
+      "text": "Strategy · Procurement · Customers and capital · Compliance."
+    },
+    {
+      "n": 8,
+      "title": "Three Systems, Not One",
+      "text": "Compliance, strategy and tender systems optimise for different things. Choose."
+    },
+    {
+      "n": 9,
+      "title": "Which Decision Does This Serve?",
+      "text": "Name the decision. Name who makes it. Ask whether a different number would change it."
+    }
+  ]
+}

@@ -2,11 +2,11 @@
 #
 # budget-check.sh — gate a paid call against the monthly budget (Factory §4).
 #
-# Usage: scripts/budget-check.sh <tool> <estimated_cost_usd>
+# Usage: scripts/budget-check.sh <tool> <estimated_cost_eur>
 #
 # Reads runs/cost-tracker.json. If the tracked month is not the current month,
-# the tracker is reset (spent_usd -> 0, by_tool -> {}) before checking.
-# Passes (exit 0) if spent_usd + estimated_cost_usd <= limit_usd; otherwise
+# the tracker is reset (spent_eur -> 0, by_tool -> {}) before checking.
+# Passes (exit 0) if spent_eur + estimated_cost_eur <= limit_eur; otherwise
 # prints the shortfall and fails (exit 1).
 #
 # This is a CHECK only — it does not record spend. The caller books the cost
@@ -16,7 +16,7 @@ set -euo pipefail
 
 # --- Arguments ---------------------------------------------------------------
 if [[ $# -ne 2 ]]; then
-  echo "Usage: $0 <tool> <estimated_cost_usd>" >&2
+  echo "Usage: $0 <tool> <estimated_cost_eur>" >&2
   exit 1
 fi
 
@@ -25,7 +25,7 @@ ESTIMATE="$2"
 
 # Estimate must be a non-negative number.
 if ! jq -e -n --arg e "$ESTIMATE" '($e | tonumber) >= 0' >/dev/null 2>&1; then
-  echo "Error: estimated_cost_usd must be a non-negative number. Got: $ESTIMATE" >&2
+  echo "Error: estimated_cost_eur must be a non-negative number. Got: $ESTIMATE" >&2
   exit 1
 fi
 
@@ -37,7 +37,7 @@ MONTH="$(date +%Y-%m)"
 
 # Initialize if missing.
 if [[ ! -f "$TRACKER" ]]; then
-  jq -n --arg m "$MONTH" '{month: $m, limit_usd: 30, spent_usd: 0, by_tool: {}}' > "$TRACKER"
+  jq -n --arg m "$MONTH" '{month: $m, limit_eur: 30, spent_eur: 0, by_tool: {}}' > "$TRACKER"
 fi
 
 # --- Reset on month rollover -------------------------------------------------
@@ -45,21 +45,21 @@ TRACKED_MONTH="$(jq -r '.month // ""' "$TRACKER")"
 if [[ "$TRACKED_MONTH" != "$MONTH" ]]; then
   TMP="$(mktemp)"
   # Keep the configured limit; zero out the spend for the new month.
-  jq --arg m "$MONTH" '{month: $m, limit_usd: (.limit_usd // 30), spent_usd: 0, by_tool: {}}' \
+  jq --arg m "$MONTH" '{month: $m, limit_eur: (.limit_eur // 30), spent_eur: 0, by_tool: {}}' \
     "$TRACKER" > "$TMP" && mv "$TMP" "$TRACKER"
   echo "Budget: month rolled over to ${MONTH} — tracker reset." >&2
 fi
 
 # --- Check -------------------------------------------------------------------
-LIMIT="$(jq -r '.limit_usd' "$TRACKER")"
-SPENT="$(jq -r '.spent_usd' "$TRACKER")"
+LIMIT="$(jq -r '.limit_eur // 30' "$TRACKER")"
+SPENT="$(jq -r '.spent_eur // 0' "$TRACKER")"
 PROJECTED="$(jq -n --argjson s "$SPENT" --arg e "$ESTIMATE" '$s + ($e | tonumber)')"
 
 if jq -e -n --argjson p "$PROJECTED" --argjson l "$LIMIT" '$p <= $l' >/dev/null; then
   REMAIN="$(jq -n --argjson l "$LIMIT" --argjson s "$SPENT" '$l - $s')"
-  echo "Budget OK [${TOOL}]: spent \$${SPENT} + est \$${ESTIMATE} = \$${PROJECTED} <= limit \$${LIMIT} (remaining \$${REMAIN})."
+  echo "Budget OK [${TOOL}]: spent €${SPENT} + est €${ESTIMATE} = €${PROJECTED} <= limit €${LIMIT} (remaining €${REMAIN})."
   exit 0
 else
-  echo "Budget STOP [${TOOL}]: spent \$${SPENT} + est \$${ESTIMATE} = \$${PROJECTED} > limit \$${LIMIT}. Refusing." >&2
+  echo "Budget STOP [${TOOL}]: spent €${SPENT} + est €${ESTIMATE} = €${PROJECTED} > limit €${LIMIT}. Refusing." >&2
   exit 1
 fi

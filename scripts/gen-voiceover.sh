@@ -40,9 +40,9 @@ set +a
 # --- Budget guard (Factory §4) -----------------------------------------------
 TRACKER="$REPO_ROOT/runs/cost-tracker.json"
 TOOL="elevenlabs"
-# ElevenLabs bills per character. Rough per-character USD estimate (adjust to
-# your plan): 100k credits for ~$22 → ~$0.00022/char.
-RATE_PER_CHAR=0.00022
+# ElevenLabs bills per character. Rough per-character EUR estimate (adjust to
+# your plan): 100k credits for ~€20 → ~€0.0002/char.
+RATE_PER_CHAR=0.0002
 CHARS=${#TEXT}
 ESTIMATE="$(jq -n --argjson n "$CHARS" --argjson r "$RATE_PER_CHAR" '(($n * $r) * 1000 | round) / 1000')"
 
@@ -80,10 +80,10 @@ fi
 # --- Record the actual cost (Factory §4) -------------------------------------
 TMP="$(mktemp)"
 jq --arg t "$TOOL" --argjson cost "$ESTIMATE" \
-   '.spent_usd = ((.spent_usd // 0) + $cost)
+   '.spent_eur = ((.spent_eur // 0) + $cost)
     | .by_tool[$t] = ((.by_tool[$t] // 0) + $cost)' \
    "$TRACKER" > "$TMP" && mv "$TMP" "$TRACKER"
 
-NEW_TOTAL="$(jq -r '.spent_usd' "$TRACKER")"
+NEW_TOTAL="$(jq -r '.spent_eur' "$TRACKER")"
 echo "Voiceover saved: $OUT_PATH"
-echo "Booked ~\$${ESTIMATE} (${CHARS} chars) to ${TOOL}. Month total: \$${NEW_TOTAL} / \$$(jq -r '.limit_usd' "$TRACKER")."
+echo "Booked ~€${ESTIMATE} (${CHARS} chars) to ${TOOL}. Month total: €${NEW_TOTAL} / €$(jq -r '.limit_eur' "$TRACKER")."

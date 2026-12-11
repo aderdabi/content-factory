@@ -104,10 +104,10 @@ curl -sS -L -o "$OUT_PATH" "$IMG_URL"
 # --- Record the actual cost (Factory §4) -------------------------------------
 TMP="$(mktemp)"
 jq --arg t "$TOOL" --argjson cost "$ESTIMATE" \
-   '.spent_usd = ((.spent_usd // 0) + $cost)
+   '.spent_eur = ((.spent_eur // 0) + $cost)
     | .by_tool[$t] = ((.by_tool[$t] // 0) + $cost)' \
    "$TRACKER" > "$TMP" && mv "$TMP" "$TRACKER"
 
-NEW_TOTAL="$(jq -r '.spent_usd' "$TRACKER")"
+NEW_TOTAL="$(jq -r '.spent_eur' "$TRACKER")"
 echo "Image saved: $OUT_PATH"
-echo "Booked \$${ESTIMATE} to ${TOOL}. Month total: \$${NEW_TOTAL} / \$$(jq -r '.limit_usd' "$TRACKER")."
+echo "Booked €${ESTIMATE} to ${TOOL}. Month total: €${NEW_TOTAL} / €$(jq -r '.limit_eur' "$TRACKER")."

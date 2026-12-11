@@ -4,6 +4,7 @@
   "private": true,
   "description": "Exact SVG->PNG course-slide generator (data slides). Illustrations use gpt-image-2.",
   "dependencies": {
-    "@resvg/resvg-js": "^2.6.2"
+    "@resvg/resvg-js": "^2.6.2",
+    "opentype.js": "^1.3.4"
   }
 }

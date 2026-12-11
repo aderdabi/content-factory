@@ -1,0 +1,56 @@
+{
+  "course": {
+    "title": "Impact Measurement",
+    "subtitle": "From Material Topics to Measured Impact",
+    "moduleCount": 8
+  },
+  "module": 8,
+  "moduleTitle": "ADAPTATION, RESILIENCE AND NATURE",
+  "slides": [
+    {
+      "n": 1,
+      "title": "Module 8: Measuring Resilience",
+      "text": "Course: Impact Measurement. Module 8 of 8. Measuring losses that did not happen."
+    },
+    {
+      "n": 2,
+      "title": "Three Determinants, Three Owners",
+      "text": "Hazard: climate science. Exposure: operations. Vulnerability: contracts and capital."
+    },
+    {
+      "n": 3,
+      "title": "It Arrives as a Cost Line",
+      "text": "By the time you see it, the hazard has passed through two layers."
+    },
+    {
+      "n": 4,
+      "title": "Four Capacities",
+      "text": "Anticipatory. Absorptive. Adaptive. Transformative."
+    },
+    {
+      "n": 5,
+      "title": "Adapted or Enabling?",
+      "text": "Your own continuity, or somebody else's resilience. Classify before you measure."
+    },
+    {
+      "n": 6,
+      "title": "Three Columns, One Direction",
+      "text": "Hazard. Impact. Innovation. Never start in column three."
+    },
+    {
+      "n": 7,
+      "title": "Read the National Adaptation Plan",
+      "text": "Free, public, specific to your countries, and almost never opened."
+    },
+    {
+      "n": 8,
+      "title": "Maladaptation",
+      "text": "The risk moves rather than reducing. Who bears the downside, and have you asked them?"
+    },
+    {
+      "n": 9,
+      "title": "State Your Conversion Basis",
+      "text": "One tonne of larvae conserves 2.5 tonnes of fish. One sentence makes a claim auditable."
+    }
+  ]
+}

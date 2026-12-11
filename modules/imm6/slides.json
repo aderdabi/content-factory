@@ -1,0 +1,56 @@
+{
+  "course": {
+    "title": "Impact Measurement",
+    "subtitle": "From Material Topics to Measured Impact",
+    "moduleCount": 8
+  },
+  "module": 6,
+  "moduleTitle": "LIFE CYCLE ASSESSMENT AND AVOIDED IMPACT",
+  "slides": [
+    {
+      "n": 1,
+      "title": "Module 6: Life Cycle Assessment",
+      "text": "Course: Impact Measurement. Module 6 of 8. The module with a customer deadline attached."
+    },
+    {
+      "n": 2,
+      "title": "Four Phases, One Bottleneck",
+      "text": "Phase one determines everything and gets the least time."
+    },
+    {
+      "n": 3,
+      "title": "Five Stages",
+      "text": "Extraction · Manufacturing · Transport · Use · End of life."
+    },
+    {
+      "n": 4,
+      "title": "The Model Can Decide the Answer",
+      "text": "Cradle-to-gate flatters a product whose impact is in use. Declare it."
+    },
+    {
+      "n": 5,
+      "title": "Not the Product. The Job It Does.",
+      "text": "One 400g chilled lasagne, delivered and heated. Not \"one kilogram of lasagne\"."
+    },
+    {
+      "n": 6,
+      "title": "Read the Functional Unit First",
+      "text": "Most invalid comparisons are two valid studies placed side by side carelessly."
+    },
+    {
+      "n": 7,
+      "title": "Seven Steps",
+      "text": "Name · Category · Functional unit · Reference · Factors · Growth · Projection."
+    },
+    {
+      "n": 8,
+      "title": "The Reference Is Your Counterfactual",
+      "text": "Not the worst product on the market. The one your customer would actually buy."
+    },
+    {
+      "n": 9,
+      "title": "Avoided Is Not Deducted",
+      "text": "Report separately. Never netted. Cannot support a net-zero claim."
+    }
+  ]
+}

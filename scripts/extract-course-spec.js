@@ -2,7 +2,13 @@
 // extract-course-spec.js — turn a course build specification into module folders.
 //
 // Usage: node scripts/extract-course-spec.js <spec.txt> <module-prefix> [outRoot]
+//          [--ref=<image>] [--kit=<kit.js>] [--style-a=<file>]
 //   e.g. node scripts/extract-course-spec.js Course2/Climate-Fundamentals.txt c2m
+//
+//   --ref      reference image written to config.env (default raw/brand-refs/slide1.png,
+//              which is the wrong choice for a new course: see modules/README.md §5)
+//   --kit      deck renderer; when given, writes a slides-svg.js that hands slides.json to it
+//   --style-a  file whose text replaces the spec's STYLE PREFIX A (e.g. a brand palette)
 //
 // For every "# PART n: MODULE m, ..." section it writes:
 //   modules/<prefix><m>/config.env
@@ -17,18 +23,29 @@
 const fs = require('fs');
 const path = require('path');
 
-const [, , specPath, prefix = 'c2m', outRoot = 'modules'] = process.argv;
+const args = process.argv.slice(2);
+const flags = Object.fromEntries(args.filter(a => a.startsWith('--'))
+  .map(a => { const [k, ...v] = a.slice(2).split('='); return [k, v.join('=')]; }));
+const [specPath, prefix = 'c2m', outRoot = 'modules'] = args.filter(a => !a.startsWith('--'));
 if (!specPath) {
-  console.error('Usage: extract-course-spec.js <spec.txt> [module-prefix] [outRoot]');
+  console.error('Usage: extract-course-spec.js <spec.txt> [module-prefix] [outRoot] [--ref=] [--kit=] [--style-a=]');
   process.exit(1);
 }
+const REF = flags.ref || 'raw/brand-refs/slide1.png';
 
 const src = fs.readFileSync(specPath, 'utf8');
 const lines = src.split('\n');
 
 // --- Style prefix A (needed to build the title-slide gpt prompt) -------------
-const prefixA = (src.match(/\*\*STYLE PREFIX A:\*\*\s*"([\s\S]*?)"\s*\n/) || [])[1];
+const prefixA = flags['style-a']
+  ? fs.readFileSync(flags['style-a'], 'utf8').trim()
+  : (src.match(/\*\*STYLE PREFIX A:\*\*\s*"([\s\S]*?)"\s*\n/) || [])[1];
 if (!prefixA) { console.error('Could not find STYLE PREFIX A in the spec.'); process.exit(1); }
+
+// --- Course title, from the first line: "# Title: Subtitle" ------------------
+const courseLine = (lines.find(l => /^# /.test(l)) || '').replace(/^# /, '').trim();
+const [courseTitle, ...rest] = courseLine.split(':');
+const course = { title: courseTitle.trim(), subtitle: rest.join(':').trim() };
 
 // --- Split into module parts -------------------------------------------------
 const parts = [];
@@ -37,6 +54,7 @@ lines.forEach((line, i) => {
   if (m) parts.push({ num: +m[1], title: m[2].trim(), start: i });
 });
 parts.forEach((p, i) => { p.end = i + 1 < parts.length ? parts[i + 1].start : lines.length; });
+course.moduleCount = parts.length;
 
 const slug = s => s.toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').split('-').slice(0, 4).join('-');
@@ -66,6 +84,7 @@ for (const part of parts) {
     if (/^### Slide Deck Specification: Module/.test(line)) { inTable = true; continue; }
     if (!inTable) continue;
     if (/^#{1,3} /.test(line)) break;              // next heading ends the table
+    if (/^---\s*$/.test(line)) break;              // so does a horizontal rule
     const cells = line.match(/^\|(.+)\|\s*$/);
     if (!cells) continue;
     const cols = cells[1].split('|').map(c => c.trim());
@@ -94,6 +113,7 @@ for (const part of parts) {
   fs.writeFileSync(path.join(dir, 'slides', '01-title.txt'), `${prefixA} ${slides[0].image}\n`);
 
   fs.writeFileSync(path.join(dir, 'slides.json'), JSON.stringify({
+    course,
     module: part.num,
     moduleTitle: part.title,
     slides: slides.map(({ n, title, text }) => ({ n, title, text })),
@@ -101,7 +121,16 @@ for (const part of parts) {
 
   fs.writeFileSync(path.join(dir, 'config.env'),
     `MODULE=${prefix}${part.num}\n` +
-    `REF=raw/brand-refs/slide1.png\n`);
+    `REF=${REF}\n`);
+
+  if (flags.kit) {
+    const kitRel = path.relative(dir, path.resolve(flags.kit));
+    fs.writeFileSync(path.join(dir, 'slides-svg.js'),
+      `// Renders slides 2..N as exact SVG, and composites the gpt hero into slide 1.\n` +
+      `// Driven entirely by slides.json (copy lifted from the course specification).\n` +
+      `const { renderDeck } = require(${JSON.stringify(kitRel.startsWith('.') ? kitRel : './' + kitRel)});\n` +
+      `renderDeck(process.argv[2], require('./slides.json'));\n`);
+  }
 
   console.log(`${dir}: ${slides.length} slides, ${narration.size} voiceovers`);
 }

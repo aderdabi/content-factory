@@ -1,0 +1,56 @@
+{
+  "course": {
+    "title": "Impact Measurement",
+    "subtitle": "From Material Topics to Measured Impact",
+    "moduleCount": 8
+  },
+  "module": 2,
+  "moduleTitle": "THE COMPANY AS A SYSTEM",
+  "slides": [
+    {
+      "n": 1,
+      "title": "Module 2: The Company as a System",
+      "text": "Course: Impact Measurement. Module 2 of 8. Further from your office than you think."
+    },
+    {
+      "n": 2,
+      "title": "Four Areas, One Web",
+      "text": "Suppliers · Operations · Products · Society."
+    },
+    {
+      "n": 3,
+      "title": "Effort Runs Inverse to Materiality",
+      "text": "Easiest to measure is smallest. Hardest is biggest."
+    },
+    {
+      "n": 4,
+      "title": "The Iceberg",
+      "text": "Outcomes visible. Patterns, structures and drivers below the waterline."
+    },
+    {
+      "n": 5,
+      "title": "Lagging and Leading",
+      "text": "\"Did it work\" versus \"will it work\". Add a structural indicator."
+    },
+    {
+      "n": 6,
+      "title": "Do No Harm, Then Do Good",
+      "text": "Break-even goals and positive pursuits are separate projects."
+    },
+    {
+      "n": 7,
+      "title": "One Cell Says Not Applicable",
+      "text": "Avoiding harm in your own operations is the minimum, not an achievement."
+    },
+    {
+      "n": 8,
+      "title": "Write the Boundary First",
+      "text": "Moving a boundary halves a footprint without changing anything physical."
+    },
+    {
+      "n": 9,
+      "title": "Control, Influence, Interest",
+      "text": "Impact and control run in opposite directions. Leverage peaks at renewal."
+    }
+  ]
+}

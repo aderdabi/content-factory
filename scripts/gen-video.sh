@@ -54,8 +54,8 @@ set +a
 : "${REPLICATE_API_TOKEN:?REPLICATE_API_TOKEN is not set in .env}"
 
 # --- Cost estimate -----------------------------------------------------------
-# kling-v2.1 standard (720p) list price ~ $0.062/second of output (estimate).
-PRICE_PER_SEC=0.062
+# kling-v2.1 standard (720p) list price ~ €0.057/second of output (estimate).
+PRICE_PER_SEC=0.057
 COST="$(jq -n --argjson r "$PRICE_PER_SEC" --argjson d "$DURATION" '($r * $d)')"
 COST_FMT="$(printf '%.2f' "$COST")"
 
@@ -66,7 +66,7 @@ TOOL="kling"
 "$SCRIPT_DIR/budget-check.sh" "$TOOL" "$COST" || exit 1
 
 # --- Confirmation ------------------------------------------------------------
-printf 'Cost estimate: $%s for %ss — continue? (y/N) ' "$COST_FMT" "$DURATION"
+printf 'Cost estimate: €%s for %ss — continue? (y/N) ' "$COST_FMT" "$DURATION"
 read -r REPLY
 if [[ ! "$REPLY" =~ ^[Yy]$ ]]; then
   echo "Aborted. No call made."
@@ -147,10 +147,10 @@ curl -sS -L -o "$OUT_PATH" "$VID_URL"
 # --- Record the actual cost (Factory §4) -------------------------------------
 TMP="$(mktemp)"
 jq --arg t "$TOOL" --argjson cost "$COST" \
-   '.spent_usd = ((.spent_usd // 0) + $cost)
+   '.spent_eur = ((.spent_eur // 0) + $cost)
     | .by_tool[$t] = ((.by_tool[$t] // 0) + $cost)' \
    "$TRACKER" > "$TMP" && mv "$TMP" "$TRACKER"
 
-NEW_TOTAL="$(jq -r '.spent_usd' "$TRACKER")"
+NEW_TOTAL="$(jq -r '.spent_eur' "$TRACKER")"
 echo "Video saved: $OUT_PATH"
-echo "Booked ~\$${COST_FMT} to ${TOOL}. Month total: \$${NEW_TOTAL} / \$$(jq -r '.limit_usd' "$TRACKER")."
+echo "Booked ~€${COST_FMT} to ${TOOL}. Month total: €${NEW_TOTAL} / €$(jq -r '.limit_eur' "$TRACKER")."

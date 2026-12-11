@@ -1,0 +1,56 @@
+{
+  "course": {
+    "title": "Impact Measurement",
+    "subtitle": "From Material Topics to Measured Impact",
+    "moduleCount": 8
+  },
+  "module": 5,
+  "moduleTitle": "MEASURING ENVIRONMENTAL IMPACT: CARBON AND FOOTPRINTS",
+  "slides": [
+    {
+      "n": 1,
+      "title": "Module 5: Carbon and Footprints",
+      "text": "Course: Impact Measurement. Module 5 of 8. The common language of the field."
+    },
+    {
+      "n": 2,
+      "title": "One Unit, Many Gases",
+      "text": "CO2e converts every gas into the carbon dioxide causing the same warming."
+    },
+    {
+      "n": 3,
+      "title": "A Standard Is a Recipe",
+      "text": "It makes numbers comparable. It does not make them accurate."
+    },
+    {
+      "n": 4,
+      "title": "Five Methods, One Question Each",
+      "text": "Match the method to the question you are actually asking."
+    },
+    {
+      "n": 5,
+      "title": "Three Scopes",
+      "text": "Scope 1 direct. Scope 2 purchased energy. Scope 3 everything else, in fifteen categories."
+    },
+    {
+      "n": 6,
+      "title": "Screen All Fifteen. Build Two.",
+      "text": "Scope 3 is large, badly measured and mostly outside your control."
+    },
+    {
+      "n": 7,
+      "title": "Scope 2 Has Two Numbers",
+      "text": "Location-based: what the grid emitted. Market-based: what you bought."
+    },
+    {
+      "n": 8,
+      "title": "Screen at the Bottom, Manage at the Top",
+      "text": "A spend-based figure falls when you negotiate a discount."
+    },
+    {
+      "n": 9,
+      "title": "Four Checks Before You Circulate",
+      "text": "Shape. Intensity. Largest line. What is missing."
+    }
+  ]
+}
