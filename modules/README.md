@@ -90,3 +90,62 @@ region, then draw your panel on top — see `module3.js` `s7()`/`s8()`.
 
 `build-module.sh` runs `slides-svg.js` automatically after the gpt pass, so a single
 `build-module.sh modules/m4` produces the full hybrid deck.
+
+## 5. Spec-driven courses (Climate Fundamentals, `c2m1`–`c2m5`)
+
+When a course arrives as a **complete build specification** (verbatim narration plus
+a slide table per module), you do not hand-author anything. Two pieces do the work.
+
+**Extract** the spec into module folders:
+
+```bash
+node scripts/extract-course-spec.js Course2/Climate-Fundamentals.txt c2m
+```
+
+For each `# PART n: MODULE m, ...` section this writes:
+
+```
+modules/c2mN/
+├── config.env          # MODULE + REF
+├── slides.json         # slide titles + on-slide text, lifted verbatim
+├── slides/01-title.txt # the ONLY gpt-image-2 prompt (the hero illustration)
+├── slides-svg.js       # three lines; hands slides.json to the deck renderer
+└── voiceovers/*.txt    # one narration file per slide
+```
+
+Only slide 1 gets a gpt prompt. `build-module.sh` numbers gpt slides by filename
+prefix, so the gpt pass is deliberately sparse and `slides-svg.js` renders the rest.
+One paid image per module instead of fourteen.
+
+**Render** with [`scripts/svg-slides/course2-kit.js`](../scripts/svg-slides/course2-kit.js),
+which overrides the kit palette with the spec's own colours and picks a layout from
+the *shape* of the on-slide text, never its meaning:
+
+| On-slide text | Layout |
+|---|---|
+| 1 beat | centred statement panel |
+| 2–3 beats | one row of numbered panels |
+| 4–6 beats | two rows of numbered panels |
+| short items, or 7+ | chip grid, every item rendered |
+
+Beats are split on `. ` and `·`, which keeps `1.52°C` and `$220bn` intact. Nothing is
+ever truncated: a guard asserts every beat reaches the canvas.
+
+Slide 1 is a composite: the gpt hero full-bleed, title block laid over it on the
+**right**, because the spec's hero prompts put their subject left of centre.
+
+### The reference-image trap
+
+`gen-image-gpt.sh` uses the *edits* endpoint, so a reference image is mandatory. Do
+not point a new course at `raw/brand-refs/slide1.png` — it is a text-heavy slide from
+the Sustainable Business Models course, and gpt-image-2 will reproduce its layout,
+its text and its palette. This course uses `raw/brand-refs/course2-style-ref.png`, a
+text-free swatch card in the course palette that anchors colour without imposing
+composition.
+
+### Re-rendering is free
+
+The SVG pass reads the gpt hero from the `.gpt-src/` backup, so
+`MODULE=c2mN node modules/c2mN/slides-svg.js output/<DATE>-c2mN-slides` re-renders a
+whole deck with no paid calls. Only the video needs re-stitching afterwards.
+
